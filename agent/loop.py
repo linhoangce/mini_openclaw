@@ -1,4 +1,5 @@
 import os
+import json
 from openai import AsyncOpenAI
 from rich.console import Console
 from rich.markdown import Markdown
@@ -42,7 +43,6 @@ async def run_agent(
         new_messages.append({"role": "user", "content": user_message})
 
     for _ in range(MAX_ITERATIONS):
-        import json
 
         # print("\n=== LAST MESSAGES ===")
         # print(json.dumps(messages[-5:], indent=2))
@@ -77,19 +77,19 @@ async def run_agent(
         if not msg.tool_calls:
             # Final text response
             text = msg.content or ""
-            console.print(Panel(Markdown(text), border_style="green", title="[bold green]assistant[/bold green]",
-                             title_align="left"))
+            console.print(Panel(Markdown(text), border_style="green",
+                                title="[bold green]assistant[/bold green]", title_align="left"))
             return text, new_messages
 
         # Execute tool_calls
         for tc in msg.tool_calls:
             fn_name = tc.function.name
             try:
-             fn_args = json.loads(tc.function.arguments)
+                fn_args = json.loads(tc.function.arguments)
             except json.JSONDecodeError:
-             fn_args = {}
+                fn_args = {}
 
-            console.print(f"  [bold magenta] ** {fn_name}[/bold magenta]  {_format_args(fn_args)}")
+            console.print(f"  [bold magenta] \@/ {fn_name}[/bold magenta]  {_format_args(fn_args)}")
 
             tool = tool_map.get(fn_name)
             if tool:
@@ -97,8 +97,8 @@ async def run_agent(
             else:
                 result = f"Error: unknown tool '{fn_name}'"
 
-            preview = result[:200] + "..." if len(result) > 200 else result
-            console.print(f"  [green] [dim]{preview}[/dim]")
+            preview = result[:50] + "..." if len(result) > 50 else result
+            console.print(f"  [green]✓[/green] [dim]{preview}[/dim]")
             console.print()
 
             tool_result_msg = {
