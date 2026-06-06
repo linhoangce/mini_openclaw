@@ -1,0 +1,5 @@
+openai
+pydantic-settings
+python-telegram-bot
+croniter
+rich
