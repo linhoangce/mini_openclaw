@@ -1,4 +1,5 @@
 import asyncio
+import os
 import re
 from tools.base import Tool
 
@@ -25,6 +26,8 @@ class ExecTool(Tool):
         "required": ["command"],
     }
 
+    WORKSPACE = os.path.expanduser("~/.ai-assistant/workspace")
+
     def __init__(self, timeout: int = 60):
         self.timeout = timeout
 
@@ -39,7 +42,8 @@ class ExecTool(Tool):
             proc = await asyncio.create_subprocess_shell(
                 command,
                 stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+                stderr=asyncio.subprocess.PIPE,
+                cwd=self.WORKSPACE
             )
             stdout, stderr = await asyncio.wait_for(
                 proc.communicate(), timeout=self.timeout

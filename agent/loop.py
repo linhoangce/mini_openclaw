@@ -10,10 +10,11 @@ MAX_ITERATIONS = 20
 
 console = Console()
 
-client = AsyncOpenAI(
+CLIENT = AsyncOpenAI(
     base_url="https://api.clod.io/v1",
     api_key=os.environ["CLOD_API_KEY"]
 )
+
 
 def _format_args(args: dict) -> str:
     """Format tool args as key=value pairs, truncated."""
@@ -48,7 +49,7 @@ async def run_agent(
         # print(json.dumps(messages[-5:], indent=2))
         # print("=====================\n")
 
-        response = await client.chat.completions.create(
+        response = await CLIENT.chat.completions.create(
              model=MODEL,
              messages=messages,
              tools=tool_schemas or None,
