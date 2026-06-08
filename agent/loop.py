@@ -44,11 +44,6 @@ async def run_agent(
         new_messages.append({"role": "user", "content": user_message})
 
     for _ in range(MAX_ITERATIONS):
-
-        # print("\n=== LAST MESSAGES ===")
-        # print(json.dumps(messages[-5:], indent=2))
-        # print("=====================\n")
-
         response = await CLIENT.chat.completions.create(
              model=MODEL,
              messages=messages,

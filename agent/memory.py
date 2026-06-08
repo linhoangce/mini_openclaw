@@ -23,7 +23,7 @@ class MemoryManager:
                 shutil.copy2(os.path.join(templates_dir, filename), dest)
 
     def read_all(self) -> dict[str, str]:
-        files = ["AGENTS.md", "BOOSTRAP.md", "MEMORY.md", "SOUL.md", "USER.md"]
+        files = ["AGENTS.md", "BOOTSTRAP.md", "MEMORY.md", "SOUL.md", "USER.md"]
         result = {}
         for filename in files:
             path = os.path.join(self.workspace, filename)

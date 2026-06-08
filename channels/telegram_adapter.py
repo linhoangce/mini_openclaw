@@ -15,9 +15,7 @@ class TelegramAdapter:
                  allow_from: list[str],
                  queue: asyncio.Queue):
         self._allow_from = set(str(u) for u in allow_from)
-
-        # FIFO buffer between Telegram's delivery thread and our async loop
-        self._queue: asyncio.Queue = asyncio.Queue()
+        self._queue = queue # shared inbound queue
 
         self._app = Application.builder().token(bot_token).build()
 
@@ -41,11 +39,6 @@ class TelegramAdapter:
             "sender_id": sender_id,
             "text": update.message.text
         })
-
-    async def messages(self):
-        # async generator - suspends until the net message arrives, then yields it
-        while True:
-            yield await self._queue.get()
 
     async def send(self,
                    chat_id: str,
