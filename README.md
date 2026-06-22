@@ -147,7 +147,7 @@ Register the tool in `gateway.py` and/or `main.py`.
 
 ## License
 
-[Your License Here]
+MIT License.
 
 ## Acknowledgments
 
